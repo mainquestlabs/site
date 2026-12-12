@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- Source of assets/og.jpg (the link preview image). Render at 1200 x 630, e.g. with headless Chrome. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css">
+<style>
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body::after { display: none; }
+  .og { position: relative; width: 1200px; height: 630px; display: flex; align-items: center; padding: 0 88px; isolation: isolate; }
+  .og .hero-map { left: 72%; top: 50%; height: 760px; transform: translate(-50%, -50%);
+    -webkit-mask-image: radial-gradient(ellipse 48% 50% at 50% 47%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 48% 50% at 50% 47%, #000 55%, transparent 100%); }
+  .og .hero-map .topo, .og .route > * { opacity: 1 !important; transform: none; animation: none !important; }
+  .og .route-line { stroke-dasharray: none !important; }
+  .og::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--bg) 0%, rgba(10,9,13,.85) 34%, rgba(10,9,13,0) 60%); }
+  .og img.logo { width: 88px; height: 88px; border-radius: 22.5%; margin-bottom: 32px; box-shadow: 0 16px 40px -12px rgba(140,34,214,.65); }
+  .og h1 { font-size: 76px; line-height: 1; }
+  .og p { margin-top: 20px; font-size: 30px; line-height: 38px; color: var(--text-2); max-width: 20ch; font-weight: 500; letter-spacing: -0.02em; }
+  .og p strong { color: var(--text); font-weight: 600; }
+</style></head>
+<body><div class="og">
+  <div class="hero-map" id="map"></div>
+  <div><img class="logo" src="../assets/logo.svg" alt=""><h1>Main Quest Labs</h1><p>Life is the <strong>main quest</strong>. We build the apps that help you clear it.</p></div>
+</div>
+<script>
+  // reuse the hero map markup from the page itself
+  fetch('../index.html').then(r => r.text()).then(t => {
+    const d = new DOMParser().parseFromString(t, 'text/html');
+    document.getElementById('map').innerHTML = d.querySelector('.hero-map').innerHTML.replace('src="assets/', 'src="../assets/');
+  });
+</script>
+</body></html>

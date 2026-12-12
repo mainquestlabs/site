@@ -1,0 +1,11 @@
+# keep secrets and local stuff out of git
+.env
+.env.*
+*.pem
+*.key
+.vercel
+.claude/settings.local.json
+node_modules
+.DS_Store
+Thumbs.db
+.claude/
