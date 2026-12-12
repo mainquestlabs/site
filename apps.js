@@ -31,9 +31,11 @@ export const apps = [
   },
   {
     name: 'Bill Daddy',
-    description: 'One line about Bill Daddy goes here.',
-    tag: 'soon',
-    link: '',
-    color: '#9d5cff',
+    description: 'Post your bills. Rich strangers swipe right to pay them.',
+    tag: 'web',
+    link: 'https://bill-daddy-psi.vercel.app',
+    cta: 'Open',
+    icon: 'assets/icons/bill-daddy.svg',
+    color: '#e3b54f',
   },
 ];
