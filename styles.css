@@ -851,6 +851,90 @@ html.js .footer-mark.in span { transform: none; opacity: 1; }
   .footer-mark { margin-top: 96px; }
 }
 
+/* ── About page ──────────────────────────────────────────────── */
+.nav-link.is-current { color: var(--text); background: rgba(255, 255, 255, 0.08); }
+
+.about-hero { position: relative; min-height: min(88svh, 820px); display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; }
+.about-map {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 0;
+  height: 100%;
+  aspect-ratio: 1400 / 1000;
+  transform: translateX(-50%);
+  -webkit-mask-image: radial-gradient(ellipse 45% 48% at 50% 52%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 45% 48% at 50% 52%, #000 40%, transparent 100%);
+  opacity: 0.85;
+}
+.about-map > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.about-map .you-pulse { animation: pulse 2.6s 0.6s var(--ease-out) infinite; }
+.about-hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 55%; z-index: -1; background: linear-gradient(to top, var(--bg) 25%, rgba(10, 9, 13, 0)); }
+.about-hero-inner { width: 100%; padding-top: 120px; padding-bottom: 64px; }
+.about-kicker { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 16px; font-size: 14px; line-height: 20px; font-weight: 600; color: #c08bff; }
+.about-kicker::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 4px rgba(155, 92, 255, 0.25); }
+.about-lede { margin-top: 16px; max-width: 30ch; font-size: 20px; line-height: 30px; font-weight: 500; letter-spacing: -0.015em; color: var(--text-2); text-wrap: pretty; }
+@media (min-width: 1024px) {
+  .about-hero { align-items: center; }
+  .about-map { left: 68%; }
+  .about-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--bg) 10%, rgba(10, 9, 13, 0.7) 40%, rgba(10, 9, 13, 0) 65%); }
+  .about-hero-inner { padding-top: 96px; padding-bottom: 0; }
+  .about-lede { font-size: 24px; line-height: 34px; }
+}
+
+.about-why { padding: 64px 0; }
+.about-why-inner { max-width: 760px; padding-left: 24px; border-left: 2px solid transparent; border-image: linear-gradient(to bottom, var(--violet), var(--pink)) 1; }
+.about-why p { margin-top: 16px; font-size: 20px; line-height: 32px; color: var(--text-2); text-wrap: pretty; }
+@media (min-width: 1024px) { .about-why { padding: 96px 0; } .about-why p { font-size: 24px; line-height: 36px; } .about-why-inner { padding-left: 40px; } }
+
+.about-making { padding: 32px 0 64px; }
+.rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.rows li { --accent: var(--pink); border-bottom: 1px solid var(--line); }
+.row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 4px;
+  border-radius: 16px;
+  transition: background-color 0.4s var(--ease), translate 0.5s var(--ease);
+}
+.row .app-icon { width: 48px; height: 48px; }
+.row-text { display: grid; gap: 2px; min-width: 0; }
+.row-name { font-size: 20px; line-height: 28px; font-weight: 700; letter-spacing: -0.02em; }
+.row-desc { font-size: 15px; line-height: 22px; color: var(--text-2); }
+.row-tag { grid-column: 2; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--text-3); }
+a.row:hover { background: rgba(255, 255, 255, 0.04); translate: 4px 0; }
+@media (min-width: 768px) {
+  .row { grid-template-columns: auto 1fr auto; gap: 24px; padding: 24px 12px; }
+  .row .app-icon { width: 56px; height: 56px; }
+  .row-tag { grid-column: auto; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px var(--line); color: color-mix(in srgb, var(--accent), #fff 35%); }
+}
+
+.about-gb { padding: 32px 0 128px; }
+.gb .core {
+  display: grid;
+  grid-template-columns: 1fr;
+  background: radial-gradient(70% 70% at 90% 100%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%), var(--surface);
+}
+.gb-copy { padding: 32px 24px 0; }
+.gb-copy h2 { font-size: 30px; line-height: 36px; }
+.gb-copy p { margin-top: 16px; max-width: 40ch; font-size: 18px; line-height: 28px; color: var(--text-2); text-wrap: pretty; }
+.gb-copy .btn { margin-top: 32px; }
+.gb-shot { padding: 40px 0 0 24px; }
+.browser { border-radius: 16px 0 0 0; overflow: hidden; background: #0e1410; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 30px 80px -30px rgba(0, 0, 0, 0.8); transition: translate 0.9s var(--ease); }
+.browser-bar { display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; background: rgba(255, 255, 255, 0.04); border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.browser-bar span { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); }
+.browser-bar em { margin-left: 12px; font-style: normal; font-size: 12px; line-height: 16px; color: var(--text-3); }
+.browser img { width: 100%; height: auto; }
+@media (hover: hover) { .gb.is-live:hover .browser { translate: -8px -8px; } }
+@media (min-width: 1024px) {
+  .gb .core { grid-template-columns: 1fr 1.25fr; min-height: 520px; }
+  .gb-copy { padding: 64px; align-self: center; }
+  .gb-copy h2 { font-size: 36px; line-height: 40px; }
+  .gb-shot { padding: 64px 0 0; align-self: end; }
+}
+
 /* ── Accessibility preferences ───────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -865,7 +949,8 @@ html.js .footer-mark.in span { transform: none; opacity: 1; }
   html.js .hero-map .topo { transform: none; }
   html.js .hero .route-line { stroke-dashoffset: 0; }
   html.js .hero .route-glow, html.js .hero .node, html.js .hero .you, html.js .hero .map-flag, html.js .hero .map-spark { opacity: 1; animation: none !important; }
-  .hero .you-pulse { animation: none !important; opacity: 0; }
+  .hero .you-pulse, .about-map .you-pulse { animation: none !important; opacity: 0; }
+  .row, .browser { transition: none !important; }
   .shell, .phone, .btn, .btn-icon { transition: none !important; }
   .manifesto-text .w { transition: none; opacity: 1; animation: none; }
   html.js .rise-inner { transform: none; transition: none; }
