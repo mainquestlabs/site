@@ -70,10 +70,10 @@ export const apps = [
   },
   {
     name: 'Kanto',
-    description: 'Small task. Someone nearby. Neighbours in Athens helping with everyday jobs.',
+    description: 'Post the small everyday jobs nobody calls a professional for. Neighbours in Athens offer to help, and you choose who.',
     tag: 'soon',
     status: 'Waitlist open',
-    link: 'https://kanto-sand.vercel.app',
+    link: 'https://kanto-sand.vercel.app/en',
     cta: 'Join the waitlist',
     icon: 'assets/icons/kanto.svg',
     color: '#f26b2e',
