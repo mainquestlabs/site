@@ -12,9 +12,13 @@
 //  icon         optional square image in assets/icons/ (SVG or PNG);
 //               leave it out and the card shows the app's first letter instead
 //  color        the app's accent: tints its card, glow and letter icon
+//  started      optional 'YYYY-MM': puts the app on "The trail so far"
+//  milestone    optional line shown next to it on the trail
 //  featured     optional: true gives the app the big card at the top
 //  shots        optional, for the featured card: one or two phone screenshots
 //               (portrait, 393 x 852 or similar) in assets/shots/
+//  story        optional, for the featured app: the steps of its "up close"
+//               section, each with a title, a line of text and a screenshot
 
 export const apps = [
   {
@@ -26,8 +30,32 @@ export const apps = [
     cta: 'View on GitHub',
     icon: 'assets/icons/warpmap.svg',
     color: '#ff2d78',
+    started: '2026-12',
+    milestone: 'First demo drive, through the streets of Miami Beach.',
     featured: true,
     shots: ['assets/shots/warpmap-drive.webp', 'assets/shots/warpmap-map.webp'],
+    story: [
+      {
+        title: 'Your city, in 3D.',
+        text: 'The map swoops down from above and tilts into a world of tall buildings. Light glass by day, dark glass at night.',
+        shot: 'assets/shots/warpmap-map.webp',
+      },
+      {
+        title: 'Every shop is a blip.',
+        text: 'Food, gas, groceries, pharmacies and more come straight from the map, as round icons with a count for each.',
+        shot: 'assets/shots/warpmap-places.webp',
+      },
+      {
+        title: 'Errands become missions.',
+        text: 'Tap any place for the drive time and a demo drive, or turn it into a mission that waits on the map.',
+        shot: 'assets/shots/warpmap-place.webp',
+      },
+      {
+        title: 'Turn by turn, game style.',
+        text: 'A guidance banner with the next turn, your speed and your arrival time, and a summary when you get there.',
+        shot: 'assets/shots/warpmap-drive.webp',
+      },
+    ],
   },
   {
     name: 'Bill Daddy',
@@ -37,5 +65,24 @@ export const apps = [
     cta: 'Open',
     icon: 'assets/icons/bill-daddy.svg',
     color: '#e3b54f',
+    started: '2026-10',
+    milestone: 'Goes live on the web.',
   },
+  {
+    name: 'Kanto',
+    description: 'Small task. Someone nearby. Neighbours in Athens helping with everyday jobs.',
+    tag: 'soon',
+    status: 'Waitlist open',
+    link: 'https://kanto-sand.vercel.app',
+    cta: 'Join the waitlist',
+    icon: 'assets/icons/kanto.svg',
+    color: '#f26b2e',
+    started: '2026-09',
+    milestone: 'The waitlist opens in Athens.',
+  },
+];
+
+// Studio moments that are not an app launch, shown on the trail with the apps.
+export const studio = [
+  { started: '2026-12', name: 'Main Quest Labs', milestone: 'The studio gets a home: this site.' },
 ];

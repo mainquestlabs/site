@@ -1,4 +1,4 @@
-import { apps } from './apps.js';
+import { apps, studio } from './apps.js';
 
 const root = document.documentElement;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -79,6 +79,138 @@ const rest = apps.filter(a => a !== lead);
 document.getElementById('featured').innerHTML = lead ? featured(lead) : '';
 document.getElementById('rest').innerHTML = rest.map(card).join('');
 document.getElementById('year').textContent = new Date().getFullYear();
+document.getElementById('footer-apps').innerHTML = apps.map(a => a.link
+  ? `<li><a href="${esc(a.link)}"${isExternal(a.link) ? ' target="_blank" rel="noopener"' : ''}>${a.icon ? `<img src="${esc(a.icon)}" width="20" height="20" alt="" loading="lazy">` : ''}${esc(a.name)}</a></li>`
+  : `<li><span>${esc(a.name)}</span></li>`).join('');
+
+/* ── Up close: the featured app's story ─────────────────────── */
+const story = lead?.story || [];
+if (story.length) {
+  const section = document.getElementById('closeup');
+  section.hidden = false;
+  section.style.setProperty('--accent', lead.color || '');
+  document.getElementById('closeup-title').textContent = `${lead.name}, up close.`;
+  document.getElementById('closeup-sub').textContent = lead.description;
+  document.getElementById('steps').innerHTML = story.map((st, i) => `
+    <li class="step${i === 0 ? ' is-active' : ''}" data-step="${i}">
+      <h3>${esc(st.title)}</h3>
+      <p>${esc(st.text)}</p>
+      <div class="step-phone" aria-hidden="true"><div class="device"${accent(lead)}><div class="screens">
+        <img src="${esc(st.shot)}" alt="" width="393" height="852" loading="lazy" decoding="async"></div></div></div>
+    </li>`).join('');
+  document.getElementById('stage-phone').classList.add('device');
+  document.getElementById('stage-phone').innerHTML = `<div class="screens">${story.map((st, i) =>
+    `<img src="${esc(st.shot)}" alt="" width="393" height="852" loading="lazy" decoding="async"${i === 0 ? ' class="is-on"' : ''}>`).join('')}</div>`;
+  document.getElementById('stage-dots').innerHTML = story.map((_, i) => `<span${i === 0 ? ' class="is-on"' : ''}></span>`).join('');
+
+  // the step crossing the middle of the screen drives the phone
+  const steps = [...section.querySelectorAll('.step')];
+  const screens = [...section.querySelectorAll('#stage-phone img')];
+  const dots = [...section.querySelectorAll('#stage-dots span')];
+  const show = n => {
+    steps.forEach((el, i) => el.classList.toggle('is-active', i === n));
+    screens.forEach((el, i) => el.classList.toggle('is-on', i === n));
+    dots.forEach((el, i) => el.classList.toggle('is-on', i === n));
+  };
+  const stepIO = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) show(+e.target.dataset.step);
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  steps.forEach(el => stepIO.observe(el));
+}
+
+/* ── The trail so far ───────────────────────────────────────── */
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const when = ym => { const [y, m] = ym.split('-'); return `${MONTHS[+m - 1]} ${y}`; };
+const stops = [...apps.filter(a => a.started), ...studio]
+  .map((a, order) => ({ ...a, order }))
+  .sort((a, b) => a.started.localeCompare(b.started) || a.order - b.order);
+const FLAG = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 21V4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7 4.5 18 8l-11 3.5z" fill="currentColor"/></svg>';
+const trailList = document.getElementById('trail-list');
+trailList.innerHTML = stops.map(st => `
+  <li class="trail-item"${st.color ? ` style="--accent:${esc(st.color)}"` : ''}>
+    <span class="trail-node" aria-hidden="true">${st.icon ? `<img src="${esc(st.icon)}" width="24" height="24" alt="" loading="lazy">` : '<img src="assets/logo.svg" width="24" height="24" alt="">'}</span>
+    <div class="trail-body">
+      <p class="trail-date"><time datetime="${esc(st.started)}">${when(st.started)}</time></p>
+      <h3 class="trail-name">${esc(st.name)}</h3>
+      <p class="trail-text">${esc(st.milestone || '')}</p>
+    </div>
+  </li>`).join('') + `
+  <li class="trail-item trail-next">
+    <span class="trail-node" aria-hidden="true">${FLAG}</span>
+    <div class="trail-body">
+      <p class="trail-date">Next</p>
+      <h3 class="trail-name">The next quest</h3>
+      <p class="trail-text">More apps are already on the trail.</p>
+    </div>
+  </li>`;
+const track = trailList.parentElement;
+const stopsEls = [...trailList.querySelectorAll('.trail-item:not(.trail-next)')];
+track.style.setProperty('--n', stops.length + 1);
+const wide = matchMedia('(min-width: 1024px)');
+// light waypoints up to n, and run the trail fill to the n-th node
+function reach(n) {
+  stopsEls.forEach((el, i) => el.classList.toggle('reached', i < n));
+  const line = track.querySelector('.trail-line').getBoundingClientRect();
+  if (!n) return track.style.setProperty('--fill', 0);
+  const node = stopsEls[n - 1].querySelector('.trail-node').getBoundingClientRect();
+  const f = wide.matches
+    ? (node.left + node.width / 2 - line.left) / line.width
+    : (node.top + node.height / 2 - line.top) / line.height;
+  track.style.setProperty('--fill', Math.max(0, Math.min(1, f)).toFixed(3));
+}
+if (reduceMotion) {
+  reach(stopsEls.length);
+} else if (wide.matches) {
+  // the whole trail is on screen at once: walk it waypoint by waypoint
+  new IntersectionObserver(([e], obs) => {
+    if (!e.isIntersecting) return;
+    obs.disconnect();
+    stopsEls.forEach((_, i) => setTimeout(() => reach(i + 1), 250 + i * 420));
+  }, { threshold: 0.45 }).observe(track);
+} else {
+  // phones: a waypoint is reached once it passes 60% of the screen height
+  const update = () => reach(stopsEls.filter(el => el.getBoundingClientRect().top < innerHeight * 0.6).length);
+  const trailIO = new IntersectionObserver(update, { rootMargin: '0px 0px -40% 0px' });
+  stopsEls.forEach(el => trailIO.observe(el));
+}
+
+/* ── Headings rise out of a mask ────────────────────────────── */
+document.querySelectorAll('h2.rise').forEach(h => {
+  h.innerHTML = `<span class="rise-mask"><span class="rise-inner">${h.innerHTML}</span></span>`;
+});
+
+/* ── Pointer motion (mouse only, never with reduce motion) ─── */
+if (finePointer && !reduceMotion) {
+  // hero map parallax
+  const hero = document.querySelector('.hero');
+  const map = hero.querySelector('.hero-map');
+  hero.addEventListener('pointermove', e => {
+    const r = hero.getBoundingClientRect();
+    map.style.setProperty('--px', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
+    map.style.setProperty('--py', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
+  });
+  hero.addEventListener('pointerleave', () => { map.style.setProperty('--px', 0); map.style.setProperty('--py', 0); });
+
+  // magnetic buttons: drift a little toward the cursor
+  document.querySelectorAll('[data-magnetic]').forEach(btn => {
+    btn.addEventListener('pointermove', e => {
+      const r = btn.getBoundingClientRect();
+      btn.style.setProperty('--mgx', `${((e.clientX - r.left) / r.width - 0.5) * 12}px`);
+      btn.style.setProperty('--mgy', `${((e.clientY - r.top) / r.height - 0.5) * 10}px`);
+    });
+    btn.addEventListener('pointerleave', () => { btn.style.setProperty('--mgx', '0px'); btn.style.setProperty('--mgy', '0px'); });
+  });
+
+  // cards lean toward the cursor
+  document.querySelectorAll('.card .core').forEach(core => {
+    core.addEventListener('pointermove', e => {
+      const r = core.getBoundingClientRect();
+      core.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * 6}deg`);
+      core.style.setProperty('--rx', `${((e.clientY - r.top) / r.height - 0.5) * -6}deg`);
+    });
+    core.addEventListener('pointerleave', () => { core.style.setProperty('--rx', '0deg'); core.style.setProperty('--ry', '0deg'); });
+  });
+}
 
 // pointer spotlight on live cards (mouse only)
 if (finePointer && !reduceMotion) {
@@ -127,7 +259,7 @@ const io = new IntersectionObserver(entries => {
 function startPage() {
   document.querySelector('.hero').classList.add('live');
   document.querySelectorAll('.hero [data-reveal]').forEach(el => el.classList.add('in'));
-  document.querySelectorAll('.lineup [data-reveal]').forEach(el => io.observe(el));
+  document.querySelectorAll('main [data-reveal]:not(.hero [data-reveal]), .footer-mark').forEach(el => io.observe(el));
 }
 
 /* ── Studio intro ────────────────────────────────────────────── */
