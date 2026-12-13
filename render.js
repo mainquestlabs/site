@@ -71,6 +71,7 @@ export function cards(apps) {
         </div>
         <p class="app-desc">${esc(app.description)}</p>
         ${cta(app, 'btn-quiet')}
+        ${app.shot ? `<div class="card-shot" aria-hidden="true"><div class="device"${accent(app)}><div class="screens"><img src="${esc(app.shot)}" alt="" width="393" height="852" loading="lazy" decoding="async"></div></div></div>` : ''}
       </article>
     </li>`).join('');
 }

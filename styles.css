@@ -935,6 +935,30 @@ a.row:hover { background: rgba(255, 255, 255, 0.04); translate: 4px 0; }
   .gb-shot { padding: 64px 0 0; align-self: end; }
 }
 
+/* ── Card screenshots: a phone rising from the bottom of the card ── */
+.card .core { padding-bottom: 0; }
+.card .core > :last-child:not(.card-shot) { margin-bottom: 24px; }
+.card-shot {
+  position: relative;
+  height: 312px;
+  margin: auto -24px 0;      /* sits on the card's bottom edge, so phones line up across a row */
+  padding-top: 32px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  background: radial-gradient(60% 80% at 50% 100%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%);
+}
+.card-shot .device { position: absolute; top: 56px; width: 220px; transition: translate 0.9s var(--ease); }
+@media (hover: hover) { .card.is-live:hover .card-shot .device { translate: 0 -10px; } }
+@media (min-width: 768px) {
+  .card .core > :last-child:not(.card-shot) { margin-bottom: 32px; }
+  .card-shot { height: 360px; margin: auto -32px 0; padding-top: 40px; }
+  .card-shot .device { top: 64px; }
+  .card-shot .device { width: 240px; }
+  .lineup-rest > .card:last-child:nth-child(odd) .card-shot { display: none; }
+}
+@media (min-width: 1024px) { .card .core { min-height: 0; } .card .btn { margin-bottom: 0; } }
+
 /* ── Accessibility preferences ───────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -950,7 +974,7 @@ a.row:hover { background: rgba(255, 255, 255, 0.04); translate: 4px 0; }
   html.js .hero .route-line { stroke-dashoffset: 0; }
   html.js .hero .route-glow, html.js .hero .node, html.js .hero .you, html.js .hero .map-flag, html.js .hero .map-spark { opacity: 1; animation: none !important; }
   .hero .you-pulse, .about-map .you-pulse { animation: none !important; opacity: 0; }
-  .row, .browser { transition: none !important; }
+  .row, .browser, .card-shot .device { transition: none !important; }
   .shell, .phone, .btn, .btn-icon { transition: none !important; }
   .manifesto-text .w { transition: none; opacity: 1; animation: none; }
   html.js .rise-inner { transform: none; transition: none; }

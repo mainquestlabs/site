@@ -15,6 +15,7 @@
 //  started      optional 'YYYY-MM': puts the app on "The trail so far"
 //  milestone    optional line shown next to it on the trail
 //  featured     optional: true gives the app the big card at the top
+//  shot         optional, for the smaller cards: one phone screenshot shown in the card
 //  shots        optional, for the featured card: one or two phone screenshots
 //               (portrait, 393 x 852 or similar) in assets/shots/
 //  story        optional, for the featured app: the steps of its "up close"
@@ -64,18 +65,20 @@ export const apps = [
     link: 'https://bill-daddy-psi.vercel.app',
     cta: 'Open',
     icon: 'assets/icons/bill-daddy.svg',
+    shot: 'assets/shots/bill-daddy.webp',
     color: '#e3b54f',
     started: '2026-10',
     milestone: 'Goes live on the web.',
   },
   {
     name: 'Kanto',
-    description: 'Post the small everyday jobs nobody calls a professional for. Neighbours in Athens offer to help, and you choose who.',
+    description: 'Coming to Athens: small everyday jobs, done by people in your neighbourhood.',
     tag: 'soon',
     status: 'Waitlist open',
     link: 'https://kanto-sand.vercel.app/en',
     cta: 'Join the waitlist',
     icon: 'assets/icons/kanto.svg',
+    shot: 'assets/shots/kanto.webp',
     color: '#f26b2e',
     started: '2026-09',
     milestone: 'The waitlist opens in Athens.',
