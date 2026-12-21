@@ -402,6 +402,8 @@ h2 {
 .feature .app-name { font-size: 30px; line-height: 36px; }
 .feature .app-desc { font-size: 18px; line-height: 28px; max-width: 30ch; }
 .feature .btn { margin-top: 32px; }
+.feature-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.feature-actions .btn { margin-top: 0; position: relative; z-index: 3; }
 
 .stage {
   position: relative;

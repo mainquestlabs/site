@@ -24,9 +24,9 @@ const meta = app => {
   return `<p class="app-meta">${parts.map((p, i) => `${i ? '<span class="sep" aria-hidden="true"></span>' : ''}<span${i === 0 ? ' class="platform"' : ''}>${esc(p)}</span>`).join('')}</p>`;
 };
 
-const cta = (app, style) => {
+const cta = (app, style, stretch = true) => {
   if (!app.link) return '';
-  return `<a class="btn ${style} stretch" href="${esc(app.link)}"${newTab(app.link)}>
+  return `<a class="btn ${style}${stretch ? ' stretch' : ''}" href="${esc(app.link)}"${newTab(app.link)}>
             <span>${esc(app.cta || 'Open')}</span><span class="btn-icon" aria-hidden="true">${ARROW}</span>
             <span class="sr-only">${esc(app.name)}${external(app.link) ? ' (opens in a new tab)' : ''}</span>
           </a>`;
@@ -51,7 +51,10 @@ export function featured(app) {
           <h3 class="app-name" id="app-${slug(app)}">${esc(app.name)}</h3>
           <p class="app-desc">${esc(app.description)}</p>
           ${meta(app)}
-          ${cta(app, 'btn-primary')}
+          <div class="feature-actions">
+            ${cta(app, 'btn-primary')}
+            ${(app.more || []).map(m => cta({ ...app, ...m }, 'btn-primary', false)).join('')}
+          </div>
         </div>
         ${stage}
       </div>

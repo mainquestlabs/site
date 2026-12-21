@@ -9,6 +9,7 @@
 //  status       optional note shown after the tag, e.g. 'In development'
 //  link         where the card goes; leave '' while there is nothing to open yet
 //  cta          optional button text (default: 'Open')
+//  more         optional, for the featured card: extra buttons beside the main one, as { cta, link, name }
 //  icon         optional square image in assets/icons/ (SVG or PNG);
 //               leave it out and the card shows the app's first letter instead
 //  color        the app's accent: tints its card, glow and letter icon
@@ -29,6 +30,7 @@ export const apps = [
     status: 'In development',
     link: 'https://github.com/mainquestlabs/warpmap',
     cta: 'View on GitHub',
+    more: [{ cta: 'Open App', link: 'https://warpmap.vercel.app/', name: 'Warpmap web app' }],
     icon: 'assets/icons/warpmap.svg',
     color: '#ff2d78',
     started: '2026-12',
